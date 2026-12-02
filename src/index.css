@@ -1,62 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap");
-
-:root {
-  --ink: #191512;
-  --ink-soft: #4f463d;
-  --muted: #7c6f61;
-  --cream: #f6f0e6;
-  --paper: #fffaf2;
-  --copper: #b56a3c;
-  --copper-light: #e6bd8e;
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia,
-    serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
-}
-
 * {
   box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--font-sans);
-  color: var(--ink);
-  background-color: var(--cream);
-  background-image: radial-gradient(
-      1100px 700px at 88% -8%,
-      rgba(226, 173, 112, 0.45),
-      transparent 62%
-    ),
-    radial-gradient(
-      900px 600px at -12% 24%,
-      rgba(197, 116, 70, 0.14),
-      transparent 58%
-    ),
-    radial-gradient(
-      800px 600px at 50% 110%,
-      rgba(230, 189, 142, 0.28),
-      transparent 65%
-    );
-  background-attachment: fixed;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-::selection {
-  background: var(--copper);
-  color: var(--paper);
-}
-
-a {
-  color: inherit;
-}
-
-img {
-  max-width: 100%;
 }

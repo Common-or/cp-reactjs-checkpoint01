@@ -3,7 +3,6 @@ import product from "../product";
 const priceFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
-  minimumFractionDigits: 0,
 });
 
 /**
@@ -11,11 +10,11 @@ const priceFormatter = new Intl.NumberFormat("en-US", {
  */
 function Price() {
   return (
-    <p className="product-price" aria-label={`Price: ${priceFormatter.format(product.price)}`}>
+    <p
+      className="product-price mb-0"
+      aria-label={`Price: ${priceFormatter.format(product.price)}`}
+    >
       {priceFormatter.format(product.price)}
-      <span className="price-suffix" aria-hidden="true">
-        USD
-      </span>
     </p>
   );
 }

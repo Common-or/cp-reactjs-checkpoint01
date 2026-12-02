@@ -1,140 +1,83 @@
-import { Badge, Button, Card, Col, Container, Row } from "react-bootstrap";
+import { Badge, Button, Card, Col, Container, Navbar, Row } from "react-bootstrap";
 import "./App.css";
 import Description from "./components/Description";
 import Image from "./components/Image";
 import Name from "./components/Name";
 import Price from "./components/Price";
 
-// Provide your first name here. Set it to "" to see the "Hello, there!" fallback.
+// Change this to "" to see the "Hello, there!" message.
 const firstName = "Sarah";
 const hasFirstName = firstName.trim().length > 0;
 
 function App() {
   return (
     <div className="app">
-      <Container className="app-content">
-        <header className="masthead d-flex align-items-center justify-content-between">
-          <a className="brand" href="#top" aria-label="Aurora Audio — back to top">
-            <span className="brand-mark" aria-hidden="true">
-              A
-            </span>
-            <span className="brand-name">Aurora Audio</span>
-          </a>
-          <Badge className="edition-badge" pill>
-            React checkpoint · 01
-          </Badge>
-        </header>
+      <Navbar bg="white" className="border-bottom">
+        <Container>
+          <Navbar.Brand className="fw-bold mb-0">Aurora Store</Navbar.Brand>
+          <Badge bg="primary">Checkpoint 01</Badge>
+        </Container>
+      </Navbar>
 
-        <main id="top">
-          <section className="intro">
-            <span className="eyebrow">
-              <span className="eyebrow-line" aria-hidden="true" />
-              The quiet collection
-            </span>
-            <h1>
-              Sound that makes the <em>world</em> disappear.
-            </h1>
-            <p>
-              One pair of headphones. Forty hours of battery. A little more
-              room to think.
-            </p>
-          </section>
+      <Container className="py-5">
+        <div className="text-center mb-4">
+          <h1 className="h3 fw-bold mb-2">Featured Product</h1>
+          <p className="text-muted mb-0">
+            A simple product card built with React and React-Bootstrap.
+          </p>
+        </div>
 
-          <Row className="justify-content-center">
-            <Col xs={12} lg={11} xl={10}>
-              <Card className="product-card border-0">
-                <Row className="g-0 align-items-stretch">
-                  <Col md={5} className="product-visual">
-                    <div className="visual-orbit" aria-hidden="true" />
-                    <div
-                      className="visual-orbit visual-orbit--inner"
-                      aria-hidden="true"
-                    />
-                    <Badge className="new-badge" pill>
-                      New arrival
-                    </Badge>
-                    <Image />
-                    <span className="visual-caption">
-                      Aurora One · Midnight Sand
-                    </span>
-                  </Col>
+        <Row className="justify-content-center">
+          <Col xs={12} sm={10} md={8} lg={6}>
+            <Card className="shadow-sm">
+              <div className="position-relative">
+                <Image />
+                <Badge
+                  bg="dark"
+                  className="product-badge position-absolute top-0 start-0 m-3"
+                >
+                  New
+                </Badge>
+              </div>
 
-                  <Col md={7} className="product-details">
-                    <Card.Body>
-                      <div className="details-topline">
-                        <span>Over-ear · Wireless</span>
-                        <span className="rating" aria-label="Rated 4.9 out of 5">
-                          <span aria-hidden="true">★★★★★</span>
-                          <span className="rating-value">4.9</span>
-                        </span>
-                      </div>
-
-                      <Name />
-                      <Price />
-                      <Description />
-
-                      <ul className="feature-list" aria-label="Key features">
-                        <li>Adaptive ANC</li>
-                        <li>40-hour battery</li>
-                        <li>Spatial audio</li>
-                      </ul>
-
-                      <div className="cta-row">
-                        <Button className="btn-buy">
-                          Add to bag
-                          <span className="btn-arrow" aria-hidden="true">
-                            →
-                          </span>
-                        </Button>
-                        <Button variant="outline-dark" className="btn-details">
-                          Explore details
-                        </Button>
-                      </div>
-
-                      <p className="shipping-note">
-                        Free carbon-neutral shipping · 30-day returns
-                      </p>
-                    </Card.Body>
-                  </Col>
-                </Row>
-              </Card>
-
-              <section className="greeting" aria-label="Greeting">
-                {hasFirstName && (
-                  <img
-                    className="greeting-avatar"
-                    src="/images/avatar.svg"
-                    alt={`Illustrated portrait of ${firstName}`}
-                  />
-                )}
-
-                <div className="greeting-copy">
-                  <h2>
-                    {hasFirstName ? `Hello, ${firstName}!` : "Hello, there!"}
-                  </h2>
-                  <p>
-                    A small hello from Aurora Audio. Enjoy free shipping on
-                    your first order — the world can wait.
-                  </p>
+              <Card.Body className="p-4">
+                <div className="d-flex justify-content-between align-items-start gap-3">
+                  <Name />
+                  <Price />
                 </div>
 
-                <div className="equalizer" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
-              </section>
-            </Col>
-          </Row>
-        </main>
+                <Description />
 
-        <footer className="app-footer">
-          <span>Built with React &amp; React-Bootstrap</span>
-          <span>© 2026 Aurora Audio</span>
-        </footer>
+                <Button variant="primary" className="w-100">
+                  Add to cart
+                </Button>
+              </Card.Body>
+            </Card>
+
+            <div className="greeting-box d-flex align-items-center gap-3 mt-4 p-3">
+              {hasFirstName && (
+                <img
+                  className="greeting-avatar"
+                  src="/images/avatar.jpg"
+                  alt={`Portrait of ${firstName}`}
+                />
+              )}
+
+              <div>
+                <h2 className="h5 mb-1">
+                  {hasFirstName ? `Hello, ${firstName}!` : "Hello, there!"}
+                </h2>
+                <p className="text-muted small mb-0">
+                  Thanks for visiting my product page.
+                </p>
+              </div>
+            </div>
+          </Col>
+        </Row>
+
+        <p className="text-center text-muted small mt-5 mb-0">
+          Built with React &amp; React-Bootstrap
+        </p>
       </Container>
     </div>
   );

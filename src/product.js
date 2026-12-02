@@ -1,9 +1,9 @@
 const product = {
   name: "Aurora One",
-  price: 299,
+  price: 129.99,
   description:
-    "Feather-light over-ear headphones with adaptive noise cancelling, a 40-hour battery, and a warm, detailed soundstage tuned for long afternoons and late-night playlists.",
-  image: "/images/aurora-headphones.svg",
+    "Comfortable over-ear headphones with noise cancelling, soft ear cushions, and up to 40 hours of battery life. A simple pair for studying, commuting, or relaxing.",
+  image: "/images/headphones.jpg",
 };
 
 export default product;

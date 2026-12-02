@@ -1,24 +1,27 @@
-# Aurora One — React Checkpoint 01
+# Aurora Store — React Checkpoint 01
 
-A React + React-Bootstrap checkpoint project: a product card assembled from four
-single-field components, with a personalised greeting underneath.
+A simple React and React-Bootstrap product card built for the React checkpoint.
+The card shows a product photo, name, price and description, with a personalised
+greeting underneath.
 
-![Aurora One preview](docs/preview.png)
+![Aurora Store preview](docs/preview.png)
 
-## Exercise checklist
+## Requirements covered
 
-| Requirement | Where it is handled |
-| --- | --- |
-| Create a project with create-react-app | Standard CRA 5 project (`react-scripts`) |
-| Use `App.js` from `src/` as the root component | `src/App.js` |
-| Create `product.js` with name, price, description and image | `src/product.js` — exported as the default object |
-| Create `Name`, `Price`, `Description` and `Image` components | `src/components/` |
-| Export every component and import it in `App.js` | Default exports, imported at the top of `src/App.js` |
-| Import the product object into every new component | Each component imports `../product` |
-| Build a card with React-Bootstrap containing all four components | `Card`, `Card.Body`, `Row`, `Col`, `Badge`, `Button` in `src/App.js` |
-| Show “Hello, {first name}” or “Hello, there!” below the card | `firstName` + `hasFirstName` in `src/App.js` |
-| Show an image only when a first name is provided | Conditional greeting portrait (`public/images/avatar.svg`) |
-| Be creative with styling | Warm editorial theme, original SVG artwork, motion and responsive layout |
+- [x] Project created with create-react-app
+- [x] `App.js` in `src/` is the root component
+- [x] `product.js` exports an object with the product name, price, description
+      and image path
+- [x] `Name.js`, `Price.js`, `Description.js` and `Image.js` each render one
+      product field
+- [x] Every component is exported and imported in `App.js`
+- [x] Every field component imports the shared product object
+- [x] The product card is built with React-Bootstrap (`Card`, `Container`,
+      `Row`, `Col`, `Badge`, `Button`, `Navbar`)
+- [x] A greeting below the card says “Hello, Sarah!” or falls back to
+      “Hello, there!”
+- [x] An avatar photo is shown only when a first name is provided
+- [x] Custom CSS gives the page its own look
 
 ## Run it
 
@@ -29,15 +32,12 @@ npm start
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Other useful commands:
+Other commands:
 
 ```bash
-npm test        # verifies all four product fields and the greeting
-npm run build   # creates a production build
+npm test        # renders the app and checks all product fields and greeting
+npm run build   # production build
 ```
-
-The layout has been checked at desktop and mobile widths, including the
-no-first-name fallback.
 
 ## Project structure
 
@@ -46,43 +46,41 @@ docs/
   preview.png               screenshot used above
 public/
   images/
-    aurora-headphones.svg   original product illustration
-    avatar.svg              original greeting portrait
+    headphones.jpg          product photo
+    avatar.jpg              greeting photo
   favicon.svg
   logo192.png
   logo512.png
 src/
   components/
     Name.js                 renders product.name
-    Price.js                renders product.price in USD
+    Price.js                renders product.price
     Description.js          renders product.description
     Image.js                renders product.image
   App.js                    root component: card + greeting
   App.test.js               rendering test
-  App.css                   component styling
-  index.css                 global styles, fonts and page background
-  product.js                product object (name, price, description, image)
+  App.css                   page and card styles
+  index.css                 base page styles
+  product.js                product object
 ```
 
 ## The greeting
 
-`firstName` lives just above `App` in `src/App.js`:
+`firstName` is defined above the `App` component in `src/App.js`:
 
 ```js
 const firstName = "Sarah";
 ```
 
-- With a name: **“Hello, Sarah!”** and a portrait are displayed.
-- Without a name (`const firstName = "";`): the portrait is hidden and the
-  message falls back to **“Hello, there!”**.
+- With a name: **“Hello, Sarah!”** and the avatar are shown.
+- Without a name (`const firstName = "";`): the avatar is hidden and the
+  message is **“Hello, there!”**.
 
-## Make it yours
+## Images
 
-- Edit the product fields in `src/product.js`.
-- Edit the greeting name in `src/App.js`.
-- Adjust the palette, typography and spacing variables in `src/index.css`.
-- Replace the images in `public/images/` with any photo or illustration, then
-  update the `image` path in `src/product.js`.
+The product and avatar photos come from [Unsplash](https://unsplash.com) and are
+used under the [Unsplash License](https://unsplash.com/license). They are stored
+locally in `public/images/` so the app does not depend on external image links.
 
 ## Built with
 
