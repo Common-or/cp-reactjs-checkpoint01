@@ -1,70 +1,91 @@
-# Getting Started with Create React App
+# Aurora One — React Checkpoint 01
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React + React-Bootstrap checkpoint project: a product card assembled from four
+single-field components, with a personalised greeting underneath.
 
-## Available Scripts
+![Aurora One preview](docs/preview.png)
 
-In the project directory, you can run:
+## Exercise checklist
 
-### `npm start`
+| Requirement | Where it is handled |
+| --- | --- |
+| Create a project with create-react-app | Standard CRA 5 project (`react-scripts`) |
+| Use `App.js` from `src/` as the root component | `src/App.js` |
+| Create `product.js` with name, price, description and image | `src/product.js` — exported as the default object |
+| Create `Name`, `Price`, `Description` and `Image` components | `src/components/` |
+| Export every component and import it in `App.js` | Default exports, imported at the top of `src/App.js` |
+| Import the product object into every new component | Each component imports `../product` |
+| Build a card with React-Bootstrap containing all four components | `Card`, `Card.Body`, `Row`, `Col`, `Badge`, `Button` in `src/App.js` |
+| Show “Hello, {first name}” or “Hello, there!” below the card | `firstName` + `hasFirstName` in `src/App.js` |
+| Show an image only when a first name is provided | Conditional greeting portrait (`public/images/avatar.svg`) |
+| Be creative with styling | Warm editorial theme, original SVG artwork, motion and responsive layout |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Run it
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm install
+npm start
+```
 
-### `npm test`
+Open [http://localhost:3000](http://localhost:3000).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Other useful commands:
 
-### `npm run build`
+```bash
+npm test        # verifies all four product fields and the greeting
+npm run build   # creates a production build
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The layout has been checked at desktop and mobile widths, including the
+no-first-name fallback.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Project structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+docs/
+  preview.png               screenshot used above
+public/
+  images/
+    aurora-headphones.svg   original product illustration
+    avatar.svg              original greeting portrait
+  favicon.svg
+  logo192.png
+  logo512.png
+src/
+  components/
+    Name.js                 renders product.name
+    Price.js                renders product.price in USD
+    Description.js          renders product.description
+    Image.js                renders product.image
+  App.js                    root component: card + greeting
+  App.test.js               rendering test
+  App.css                   component styling
+  index.css                 global styles, fonts and page background
+  product.js                product object (name, price, description, image)
+```
 
-### `npm run eject`
+## The greeting
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+`firstName` lives just above `App` in `src/App.js`:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```js
+const firstName = "Sarah";
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- With a name: **“Hello, Sarah!”** and a portrait are displayed.
+- Without a name (`const firstName = "";`): the portrait is hidden and the
+  message falls back to **“Hello, there!”**.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Make it yours
 
-## Learn More
+- Edit the product fields in `src/product.js`.
+- Edit the greeting name in `src/App.js`.
+- Adjust the palette, typography and spacing variables in `src/index.css`.
+- Replace the images in `public/images/` with any photo or illustration, then
+  update the `image` path in `src/product.js`.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Built with
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- [Create React App](https://create-react-app.dev/)
+- [React](https://react.dev/)
+- [React-Bootstrap](https://react-bootstrap.github.io/) and Bootstrap 5
