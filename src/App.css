@@ -48,11 +48,11 @@
   background-color: #ffffff;
 }
 
-.greeting-avatar {
+.greeting-image {
   flex-shrink: 0;
   width: 56px;
   height: 56px;
-  border-radius: 50%;
+  border-radius: 8px;
   object-fit: cover;
 }
 

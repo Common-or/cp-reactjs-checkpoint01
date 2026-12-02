@@ -14,9 +14,7 @@ test("renders every product field and the personalised greeting", () => {
   expect(screen.getByAltText("Aurora One")).toBeInTheDocument();
 
   expect(
-    screen.getByRole("heading", { name: "Hello, Sarah!" })
+    screen.getByRole("heading", { name: "Hello, Roland!" })
   ).toBeInTheDocument();
-  expect(
-    screen.getByAltText("Portrait of Sarah")
-  ).toBeInTheDocument();
+  expect(screen.getByAltText("Greeting")).toBeInTheDocument();
 });

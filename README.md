@@ -18,9 +18,9 @@ greeting underneath.
 - [x] Every field component imports the shared product object
 - [x] The product card is built with React-Bootstrap (`Card`, `Container`,
       `Row`, `Col`, `Badge`, `Button`, `Navbar`)
-- [x] A greeting below the card says “Hello, Sarah!” or falls back to
+- [x] A greeting below the card says “Hello, Roland!” or falls back to
       “Hello, there!”
-- [x] An avatar photo is shown only when a first name is provided
+- [x] A greeting image is shown only when a first name is provided
 - [x] Custom CSS gives the page its own look
 
 ## Run it
@@ -47,7 +47,7 @@ docs/
 public/
   images/
     headphones.jpg          product photo
-    avatar.jpg              greeting photo
+    greeting.jpg            random greeting image
   favicon.svg
   logo192.png
   logo512.png
@@ -69,18 +69,20 @@ src/
 `firstName` is defined above the `App` component in `src/App.js`:
 
 ```js
-const firstName = "Sarah";
+const firstName = "Roland";
 ```
 
-- With a name: **“Hello, Sarah!”** and the avatar are shown.
-- Without a name (`const firstName = "";`): the avatar is hidden and the
+- With a name: **“Hello, Roland!”** and a greeting image are shown.
+- Without a name (`const firstName = "";`): the image is hidden and the
   message is **“Hello, there!”**.
 
 ## Images
 
-The product and avatar photos come from [Unsplash](https://unsplash.com) and are
-used under the [Unsplash License](https://unsplash.com/license). They are stored
-locally in `public/images/` so the app does not depend on external image links.
+The product photo comes from [Unsplash](https://unsplash.com) and is used under
+the [Unsplash License](https://unsplash.com/license). The greeting image is a
+random placeholder from [Lorem Picsum](https://picsum.photos), which serves
+Unsplash photos. Both images are stored locally in `public/images/` so the app
+does not depend on external image links.
 
 ## Built with
 

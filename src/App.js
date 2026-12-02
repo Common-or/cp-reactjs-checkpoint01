@@ -6,7 +6,7 @@ import Name from "./components/Name";
 import Price from "./components/Price";
 
 // Change this to "" to see the "Hello, there!" message.
-const firstName = "Sarah";
+const firstName = "Roland";
 const hasFirstName = firstName.trim().length > 0;
 
 function App() {
@@ -57,9 +57,9 @@ function App() {
             <div className="greeting-box d-flex align-items-center gap-3 mt-4 p-3">
               {hasFirstName && (
                 <img
-                  className="greeting-avatar"
-                  src="/images/avatar.jpg"
-                  alt={`Portrait of ${firstName}`}
+                  className="greeting-image"
+                  src="/images/greeting.jpg"
+                  alt="Greeting"
                 />
               )}
 
